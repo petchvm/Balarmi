@@ -1,90 +1,69 @@
 package com.balarmi
 
-import android.content.Intent
+import android.app.Activity
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.WindowManager
-import androidx.activity.ComponentActivity
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.lifecycle.lifecycleScope
-import com.balarmi.alarm.AlarmEvent
-import com.balarmi.alarm.AlarmEvents
-import com.balarmi.service.ChargingMonitorService
-import com.balarmi.ui.AlarmScreen
-import com.balarmi.ui.theme.BalarmiTheme
-import kotlinx.coroutines.launch
+import android.widget.TextView
+import com.balarmi.core.Phase
 
-class AlarmActivity : ComponentActivity() {
+/** The red screen with the Stop button. Shows over the lock screen, and closes itself. */
+class AlarmActivity : Activity() {
 
-    private var isTest = false
+    private val watcher get() = app.watcher
+    private val words by lazy { Words(this) }
+    private val onChange = { show() }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setupShowWhenLocked()
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
-        renderFromIntent(intent)
-
-        // Service owns the unplug grace period and emits Stopped when it kills the alarm
-        // (either via STOP action, unplug, or 3-min timeout).
-        lifecycleScope.launch {
-            AlarmEvents.events.collect { event ->
-                if (event is AlarmEvent.Stopped) finish()
-            }
-        }
-
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() = onStopPressed()
-        })
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        renderFromIntent(intent)
-    }
-
-    private fun renderFromIntent(intent: Intent) {
-        val pct = intent.getIntExtra(EXTRA_PCT, -1)
-        val threshold = intent.getIntExtra(EXTRA_THRESHOLD, -1)
-        isTest = intent.getBooleanExtra(EXTRA_IS_TEST, false)
-        setContent {
-            BalarmiTheme {
-                AlarmScreen(
-                    pct = pct,
-                    threshold = threshold,
-                    isTest = isTest,
-                    onStop = ::onStopPressed,
-                )
-            }
-        }
-    }
-
-    private fun setupShowWhenLocked() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            setShowWhenLocked(true)
-            setTurnScreenOn(true)
-        } else {
+    override fun onCreate(saved: Bundle?) {
+        super.onCreate(saved)
+        if (Build.VERSION.SDK_INT < 27) {
+            // Newer versions read this from the manifest.
             @Suppress("DEPRECATION")
             window.addFlags(
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                    or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-                    or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD,
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
             )
+        }
+        setContentView(R.layout.ring)
+        volumeControlStream = AudioManager.STREAM_ALARM
+        findViewById<View>(R.id.stop).setOnClickListener {
+            watcher.endTest()
+            watcher.answer()
         }
     }
 
-    private fun onStopPressed() {
-        ChargingMonitorService.stopAlarm(this)
-        finish()
+    override fun onStart() {
+        super.onStart()
+        watcher.addListener(onChange)
+        show()
     }
 
-    companion object {
-        const val EXTRA_PCT = "pct"
-        const val EXTRA_THRESHOLD = "threshold"
-        const val EXTRA_IS_TEST = "is_test"
+    override fun onResume() {
+        super.onResume()
+        watcher.setInFront(true)
+    }
+
+    override fun onPause() {
+        watcher.setInFront(false)
+        super.onPause()
+    }
+
+    override fun onStop() {
+        watcher.removeListener(onChange)
+        if (!isChangingConfigurations) watcher.endTest()
+        super.onStop()
+    }
+
+    private fun show() {
+        val s = watcher.state
+        if (s.phase != Phase.RINGING && !watcher.testing) {
+            finishAndRemoveTask()
+            return
+        }
+        findViewById<View>(R.id.ring_test).visibility =
+            if (watcher.testing) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.ring_level).text = words.percent(maxOf(s.level, 0))
     }
 }

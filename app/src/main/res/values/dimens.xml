@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Space on both sides of the screen. Wider on tablets. -->
+    <dimen name="side">24dp</dimen>
+    <!-- Space between the parts. Tall screens have more of it. -->
+    <dimen name="gap">10dp</dimen>
+    <!-- The big numbers. In dp, because "100%" would break in two if it grew with the text size. -->
+    <dimen name="level">48dp</dimen>
+    <dimen name="ring_level">96dp</dimen>
+</resources>

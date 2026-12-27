@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+
+    <!--
+    The smallest size is in dp, so the face still fits when the phone's text is very big. Without
+    the fallback spacing, the name stays in place when a taller face appears.
+    -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="22sp"
+        android:autoSizeMinTextSize="10dp"
+        android:autoSizeTextType="uniform"
+        android:contentDescription="@string/app_name"
+        android:fallbackLineSpacing="false"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical|start"
+        android:maxLines="1"
+        android:text="@string/app_title"
+        android:textColor="@color/accent"
+        tools:targetApi="28" />
+
+    <Switch
+        android:id="@+id/power"
+        style="@style/Toggle"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@string/power" />
+</LinearLayout>

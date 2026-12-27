@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Gruvbox dark, hard. The light palette is in values-notnight-v29. -->
+<!-- https://github.com/dawikur/base16-gruvbox-scheme -->
 <resources>
-    <color name="ic_launcher_background">#1F6B3A</color>
+    <color name="page">#1d2021</color>
+    <color name="card">#3c3836</color>
+    <color name="outline">#665c54</color>
+    <color name="muted">#bdae93</color>
+    <color name="text">#ebdbb2</color>
+    <color name="alarm">#fb4934</color>
+    <color name="charge">#b8bb26</color>
+    <color name="accent">#fabd2f</color>
+    <color name="ripple">#40bdae93</color>
+
+    <!-- Whether dark status bar icons are needed on top of that color. -->
+    <bool name="page_is_light">false</bool>
+    <bool name="alarm_is_light">true</bool>
+
+    <!-- These are the same in light mode. The first two belong to the icon. -->
+    <color name="ic_launcher_background">#1d2021</color>
+    <color name="clock_charge">#b8bb26</color>
+    <color name="shine">#ebdbb2</color>
 </resources>

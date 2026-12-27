@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A battery that is also an alarm clock. It tilts as it rings, but the charge inside stays level. Also used for themed icons. -->
+<!-- Stays 1 dp inside all of Android 17's icon shapes. The seven-sided one is tighter than the 66 dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Battery body -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M44,32 L64,32 A4,4 0 0 1 68,36 L68,80 A4,4 0 0 1 64,84 L44,84 A4,4 0 0 1 40,80 L40,36 A4,4 0 0 1 44,32 Z"/>
-    <!-- Battery cap -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M48,28 L60,28 L60,32 L48,32 Z"/>
-    <!-- Lightning bolt -->
-    <path
-        android:fillColor="#1F6B3A"
-        android:pathData="M56,42 L48,62 L54,62 L52,74 L60,54 L54,54 Z"/>
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="12">
+        <!-- The battery, with its tip and the legs of an alarm clock -->
+        <path
+            android:fillColor="#ebdbb2"
+            android:pathData="M47.35,36.4A1.29,1.29 0 0 0 48.72,35.11V34.49A2.24,2.24 0 0 1 50.96,32.25H57.16A2.24,2.24 0 0 1 59.4,34.49V35.11A1.29,1.29 0 0 0 60.77,36.4A9.73,9.73 0 0 1 71.1,46.11V68.14A9.73,9.73 0 0 1 69.06,74.1A1.29,1.29 0 0 0 69.01,75.62L70.72,78.14A2.15,2.15 0 0 1 67.15,80.55L65.45,78.02A1.29,1.29 0 0 0 64.02,77.5A9.73,9.73 0 0 1 61.38,77.87H46.75A9.73,9.73 0 0 1 44.1,77.5A1.29,1.29 0 0 0 42.68,78.02L40.97,80.55A2.15,2.15 0 0 1 37.4,78.14L39.11,75.62A1.29,1.29 0 0 0 39.06,74.1A9.73,9.73 0 0 1 37.02,68.14V46.11A9.73,9.73 0 0 1 47.35,36.4ZM46.75,40.69A5.42,5.42 0 0 0 41.32,46.11V68.14A5.42,5.42 0 0 0 46.75,73.57H61.38A5.42,5.42 0 0 0 66.8,68.14V46.11A5.42,5.42 0 0 0 61.38,40.69Z" />
+        <!-- The bells -->
+        <path
+            android:fillColor="#fabd2f"
+            android:pathData="M33.44,42.16A1.08,1.08 0 0 1 31.83,41.94A8.61,8.61 0 0 1 44.69,30.76A1.08,1.08 0 0 1 44.69,32.38ZM63.43,32.38A1.08,1.08 0 0 1 63.43,30.76A8.61,8.61 0 0 1 76.29,41.94A1.08,1.08 0 0 1 74.68,42.16Z" />
+        <!-- The charge, with the face cut out of it. Its top edge is level once tilted -->
+        <path
+            android:fillColor="#b8bb26"
+            android:pathData="M43.71,50.65L64.2,46.3A0.52,0.52 0 0 1 64.82,46.8V68.14A3.44,3.44 0 0 1 61.38,71.59H46.75A3.44,3.44 0 0 1 43.3,68.14V51.16A0.52,0.52 0 0 1 43.71,50.65ZM56.48,55.13A1.42,1.42 0 0 0 56.48,57.4L60.53,60.42A1.42,1.42 0 0 0 62.23,58.14L59.71,56.27L62.23,54.39A1.42,1.42 0 0 0 60.53,52.11ZM51.64,57.4A1.42,1.42 0 0 0 51.64,55.13L47.59,52.11A1.42,1.42 0 0 0 45.9,54.39L48.41,56.27L45.9,58.14A1.42,1.42 0 0 0 47.59,60.42ZM57.7,61.26H50.42A0.86,0.86 0 0 0 49.6,62.38C50.28,64.52 51.55,66.59 54.06,66.59C56.57,66.59 57.84,64.52 58.52,62.38A0.86,0.86 0 0 0 57.7,61.26Z" />
+    </group>
 </vector>

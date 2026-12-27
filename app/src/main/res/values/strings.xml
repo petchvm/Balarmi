@@ -1,59 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Balarmi</string>
-    <string name="app_title_decorated">Balarmi ヾ(≧▽≦*)o</string>
+    <string name="app_name" translatable="false">Balarmi</string>
+    <string name="app_title" translatable="false">Balarmi ヾ(≧▽≦*)o</string>
+    <string name="app_title_charging" translatable="false">Balarmi (～￣▽￣)～</string>
+    <string name="app_title_reached" translatable="false">Balarmi ╰(*°▽°*)╯</string>
+    <string name="app_title_worried" translatable="false">Balarmi (・_・;)</string>
+    <string name="app_title_off" translatable="false">Balarmi (－ω－) zzZ</string>
 
-    <!-- Notification channels -->
-    <string name="channel_alarm_name">Battery Alarm</string>
-    <string name="channel_alarm_desc">Plays the alarm when battery reaches target level</string>
-    <string name="channel_monitor_name">Charging Monitor</string>
-    <string name="channel_monitor_desc">Persistent notification while monitoring battery during charging</string>
+    <!-- Main screen. In all texts below, %1$s is a battery level such as 80% unless noted. -->
+    <string name="power">Watch my battery</string>
+    <string name="ring_at">Ring at %1$s</string>
+    <string name="sound">Sound</string>
+    <string name="sound_default">Default alarm sound</string>
+    <string name="sound_missing">Sound not found, using the default</string>
+    <string name="sound_pick">Alarm sound</string>
+    <string name="sound_refused">Balarmi isn\'t allowed to play that sound. Please pick another one.</string>
+    <string name="sound_no_picker">This phone has no sound picker.</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="test">Test alarm</string>
 
-    <!-- Foreground notification -->
-    <string name="monitor_notification_title">Balarmi</string>
-    <string name="monitor_notification_text_charging">Watching for %1$d%% — currently %2$d%%</string>
-    <string name="monitor_notification_text_idle">Waiting for charger…</string>
-    <string name="notification_action_stop">Stop</string>
+    <!--
+    What is going on, under the battery and in the notification. The notification uses the part
+    before the line break as its title. Under the battery, the line break becomes a space.
+    -->
+    <string name="status_off">Off.\nNothing is being watched.</string>
+    <string name="status_muted">Can\'t ring yet.\nYour alarm volume is off.</string>
+    <string name="status_silenced">Can\'t ring yet.\nDo Not Disturb is blocking alarms.</string>
+    <string name="status_ready">Ready.\nRings at %1$s once you plug in.</string>
+    <string name="status_watching">Charging.\nRings at %1$s.</string>
+    <!-- %2$s is a time such as "34 min" or "1 h 20 min". -->
+    <string name="status_watching_time">Charging.\nRings at %1$s, in about %2$s.</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d h</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <!-- %1$s is the level now, %2$s is the level it should ring at. -->
+    <string name="status_held">Charging stopped at %1$s.\nRings at %2$s if it starts again.</string>
+    <string name="status_at">Already at %1$s.\nRings on your next charge.</string>
+    <string name="status_past">Already past %1$s.\nRings on your next charge.</string>
+    <string name="status_ringing">Reached %1$s.\nUnplug your charger.</string>
+    <!-- %2$s is a time of day. -->
+    <string name="status_missed">Reached %1$s at %2$s.\nRings again soon.</string>
+    <string name="status_done">Reached %1$s.\nUnplug when you\'re ready.</string>
 
-    <!-- Alarm notification (full-screen intent fallback) -->
-    <string name="alarm_notification_title">Battery at %1$d%% — unplug now</string>
-    <string name="alarm_notification_text">Tap to open Balarmi alarm</string>
+    <!-- Things on this phone that could keep the alarm from working. -->
+    <string name="fix_volume">Your alarm volume is off, so you won\'t hear the alarm.</string>
+    <string name="turn_up">Turn it up</string>
+    <string name="fix_silenced">Do Not Disturb is blocking alarms, so you won\'t hear this one.</string>
+    <string name="fix_notifications">Allow notifications to see the alarm on your lock screen.</string>
+    <string name="fix_restricted">Your phone limits Balarmi in the background, so the alarm may not ring. Set its battery use to Unrestricted.</string>
+    <string name="fix_battery">Let Balarmi stay on in the background, so your phone doesn\'t close it while you charge.</string>
+    <string name="fix_full_screen">Allow full-screen notifications to see the alarm when your phone is locked.</string>
+    <string name="fix_exact_alarms">Allow alarms, so Balarmi can come back if your phone closes it.</string>
+    <!-- %1$s is a phone maker such as Samsung. -->
+    <string name="fix_brand">%1$s phones may close apps to save battery. On the next screen, let Balarmi start by itself and run in the background.</string>
+    <string name="allow">Allow</string>
+    <string name="open_settings">Open settings</string>
+    <string name="done">Done</string>
+    <string name="skip">Skip</string>
 
-    <!-- Settings UI -->
-    <string name="settings_threshold">Alarm at</string>
-    <string name="settings_vibrate">Vibrate</string>
-    <string name="settings_ringtone">Alarm sound</string>
-    <string name="settings_ringtone_default">System default alarm</string>
-    <string name="settings_test">Test alarm</string>
+    <!-- The alarm. -->
+    <string name="ring_test">This is a test</string>
+    <string name="ring_unplug">Unplug your charger</string>
+    <string name="ring_hint">Unplugging stops the alarm too</string>
+    <string name="stop">Stop</string>
 
-    <!-- Hero card -->
-    <string name="hero_charging">Charging</string>
-    <string name="hero_not_charging">Not charging</string>
-    <string name="hero_will_alarm_at">Will alarm at %1$d%%</string>
-    <string name="hero_battery_unknown">— %%</string>
-    <string name="hero_battery_pct">%1$d%%</string>
-
-    <!-- Setup banner -->
-    <string name="setup_banner_title">Set up Balarmi</string>
-    <string name="setup_banner_subtitle">%1$d of %2$d done</string>
-    <string name="setup_banner_collapse">Hide</string>
-    <string name="checklist_notifications">Allow notifications</string>
-    <string name="checklist_full_screen">Allow full-screen alarms</string>
-    <string name="checklist_battery_opt">Disable battery optimization</string>
-    <string name="checklist_grant">Open settings</string>
-
-    <!-- Reliability tips expander -->
-    <string name="tips_title">Reliability tips</string>
-    <string name="tips_lock_recents_title">Lock Balarmi in Recent Apps</string>
-    <string name="tips_lock_recents_desc">Open the Recent Apps view, swipe down on the Balarmi card and tap the lock icon. Helps prevent the OS from killing the app while charging.</string>
-
-    <!-- Alarm screen -->
-    <string name="alarm_screen_battery_full">Battery at %1$d%%</string>
-    <string name="alarm_screen_threshold">Target was %1$d%%</string>
-    <string name="alarm_screen_unplug">Unplug your charger</string>
-    <string name="alarm_screen_test">Test alarm</string>
-    <string name="alarm_screen_stop">STOP</string>
-
-    <!-- Misc -->
-    <string name="ringtone_picker_title">Choose alarm sound</string>
+    <!-- Notifications. -->
+    <string name="channel_alarm">Battery alarm</string>
+    <string name="channel_notes">Missed alarms and charging problems</string>
+    <string name="channel_status">Status</string>
+    <string name="note_charging">Charging, %1$s</string>
+    <string name="note_turn_off">Turn off</string>
+    <string name="note_alarm">Battery reached %1$s</string>
+    <!-- %2$s is a time of day. -->
+    <string name="note_missed_title">Reached %1$s at %2$s</string>
+    <string name="note_missed_again">You missed the alarm. It will ring again in a few minutes.</string>
+    <string name="note_missed">You missed the alarm. Your phone may still be plugged in.</string>
+    <string name="note_held_title">Charging stopped at %1$s</string>
+    <string name="note_held">It stopped before reaching %1$s, so the alarm won\'t ring. Your phone may have a charge limit, or the charger may be too weak.</string>
 </resources>
