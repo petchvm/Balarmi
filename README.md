@@ -9,6 +9,8 @@ Rings when your battery reaches the level you choose, so you can unplug in time.
 <a href="https://github.com/petchvm/Balarmi/releases/latest/download/Balarmi.apk"><img src="assets/download.png" alt="Download for Android" height="56"></a><br>
 <sub>Android 8 or newer, under 100 KB, no internet access</sub>
 
+<img src="assets/demo.webp" alt="A 20-second demo. The alarm level is dragged from 90% to 80%, the battery charges, the alarm rings at 80%, and unplugging stops it." width="360">
+
 <img src="assets/charging.png" alt="Charging at 66%. It rings at 80%, in about 20 min." width="30%">&nbsp;&nbsp;
 <img src="assets/alarm.png" alt="The alarm at 80%, with a big Stop button." width="30%">&nbsp;&nbsp;
 <img src="assets/off.png" alt="Switched off, in light mode." width="30%">
